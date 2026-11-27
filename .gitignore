@@ -1,1 +1,4 @@
 __pycache__/
+state/
+.snakemake/
+__pycache__/

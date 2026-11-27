@@ -1,0 +1,28 @@
+Services to deploy:
+
+descriptor:                  [/home/manon_kleinpol12/deploy_opt/app-fixed-1.yaml]
+source:                      [/home/manon_kleinpol12/deploy_opt]
+target project:              [tinyinsta-2026]
+target service:              [default]
+target version:              [opt1]
+target url:                  [https://opt1-dot-tinyinsta-2026.ew.r.appspot.com]
+target service account:      [tinyinsta-2026@appspot.gserviceaccount.com]
+
+
+     (add --promote if you also want to make this service available from
+     [https://tinyinsta-2026.ew.r.appspot.com])
+
+Beginning deployment of service [default]...
+Created .gcloudignore file. See `gcloud topic gcloudignore` for details.
+Uploading 0 files to Google Cloud Storage
+100%
+File upload done.
+Waiting for operation [apps/tinyinsta-2026/operations/operation-1795793712661-66143ce5542a3-da776c64-38adbf43] to complete...
+......................................................done.
+Deployed service [default] to [https://opt1-dot-tinyinsta-2026.ew.r.appspot.com]
+
+You can stream logs from the command line by running:
+  $ gcloud app logs tail -s default
+
+To view your application in the web browser run:
+  $ gcloud app browse

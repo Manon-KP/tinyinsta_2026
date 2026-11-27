@@ -1,0 +1,77 @@
+nohup: ignoring input
+[base] U=1000 P=20 F=20 -> 1000 users + 20000 posts = 21000 entités
+[base] 21000 entités écrites en 23.7s (886/s)
+[u100] U=100 P=20 F=20 -> 100 users + 2000 posts = 2100 entités
+[u100] 2100 entités écrites en 1.5s (1395/s)
+[p10] U=100 P=10 F=20 -> 100 users + 1000 posts = 1100 entités
+[p10] 1100 entités écrites en 0.7s (1516/s)
+[p100] U=100 P=100 F=20 -> 100 users + 10000 posts = 10100 entités
+[p100] 10100 entités écrites en 11.9s (847/s)
+[p1000] U=100 P=1000 F=20 -> 100 users + 100000 posts = 100100 entités
+[p1000] 100100 entités écrites en 467.0s (214/s)
+[f05] U=120 P=20 F=5 -> 120 users + 2400 posts = 2520 entités
+[f05] 2520 entités écrites en 1.7s (1456/s)
+[f10] U=120 P=20 F=10 -> 120 users + 2400 posts = 2520 entités
+[f10] 2520 entités écrites en 1.5s (1711/s)
+[f15] U=120 P=20 F=15 -> 120 users + 2400 posts = 2520 entités
+[f15] 2520 entités écrites en 1.6s (1529/s)
+[f20] U=120 P=20 F=20 -> 120 users + 2400 posts = 2520 entités
+[f20] 2520 entités écrites en 1.6s (1551/s)
+[f25] U=120 P=20 F=25 -> 120 users + 2400 posts = 2520 entités
+[f25] 2520 entités écrites en 2.2s (1166/s)
+[f30] U=120 P=20 F=30 -> 120 users + 2400 posts = 2520 entités
+[f30] 2520 entités écrites en 2.2s (1150/s)
+[f35] U=120 P=20 F=35 -> 120 users + 2400 posts = 2520 entités
+[f35] 2520 entités écrites en 1.8s (1370/s)
+[f40] U=120 P=20 F=40 -> 120 users + 2400 posts = 2520 entités
+[f40] 2520 entités écrites en 1.5s (1700/s)
+[f45] U=120 P=20 F=45 -> 120 users + 2400 posts = 2520 entités
+[f45] 2520 entités écrites en 1.6s (1565/s)
+[f50] U=120 P=20 F=50 -> 120 users + 2400 posts = 2520 entités
+[f50] 2520 entités écrites en 1.7s (1480/s)
+[f55] U=120 P=20 F=55 -> 120 users + 2400 posts = 2520 entités
+[f55] 2520 entités écrites en 2.2s (1134/s)
+[f60] U=120 P=20 F=60 -> 120 users + 2400 posts = 2520 entités
+[f60] 2520 entités écrites en 2.4s (1071/s)
+[f65] U=120 P=20 F=65 -> 120 users + 2400 posts = 2520 entités
+[f65] 2520 entités écrites en 1.9s (1293/s)
+[f70] U=120 P=20 F=70 -> 120 users + 2400 posts = 2520 entités
+[f70] 2520 entités écrites en 2.2s (1135/s)
+[f75] U=120 P=20 F=75 -> 120 users + 2400 posts = 2520 entités
+[f75] 2520 entités écrites en 2.0s (1255/s)
+[f80] U=120 P=20 F=80 -> 120 users + 2400 posts = 2520 entités
+[f80] 2520 entités écrites en 2.3s (1097/s)
+[f85] U=120 P=20 F=85 -> 120 users + 2400 posts = 2520 entités
+[f85] 2520 entités écrites en 1.9s (1333/s)
+[f90] U=120 P=20 F=90 -> 120 users + 2400 posts = 2520 entités
+[f90] 2520 entités écrites en 1.9s (1360/s)
+[f95] U=120 P=20 F=95 -> 120 users + 2400 posts = 2520 entités
+[f95] 2520 entités écrites en 2.4s (1058/s)
+[f100] U=120 P=20 F=100 -> 120 users + 2400 posts = 2520 entités
+[f100] 2520 entités écrites en 2.0s (1245/s)
+[u10000] U=10000 P=20 F=20 -> 10000 users + 200000 posts = 210000 entités
+  erreur (DeadlineExceeded), nouvel essai dans 1s
+  erreur (DeadlineExceeded), nouvel essai dans 2s
+  erreur (DeadlineExceeded), nouvel essai dans 4s
+  erreur (DeadlineExceeded), nouvel essai dans 1s
+  erreur (DeadlineExceeded), nouvel essai dans 1s
+  erreur (DeadlineExceeded), nouvel essai dans 1s
+  erreur (DeadlineExceeded), nouvel essai dans 1s
+  erreur (DeadlineExceeded), nouvel essai dans 2s
+  erreur (DeadlineExceeded), nouvel essai dans 2s
+  erreur (DeadlineExceeded), nouvel essai dans 1s
+  erreur (DeadlineExceeded), nouvel essai dans 1s
+  erreur (DeadlineExceeded), nouvel essai dans 1s
+  erreur (DeadlineExceeded), nouvel essai dans 2s
+  erreur (DeadlineExceeded), nouvel essai dans 1s
+  erreur (DeadlineExceeded), nouvel essai dans 4s
+  erreur (DeadlineExceeded), nouvel essai dans 2s
+  erreur (DeadlineExceeded), nouvel essai dans 8s
+  erreur (DeadlineExceeded), nouvel essai dans 4s
+  erreur (DeadlineExceeded), nouvel essai dans 1s
+  erreur (DeadlineExceeded), nouvel essai dans 8s
+  erreur (DeadlineExceeded), nouvel essai dans 1s
+  erreur (DeadlineExceeded), nouvel essai dans 1s
+  erreur (DeadlineExceeded), nouvel essai dans 1s
+  erreur (DeadlineExceeded), nouvel essai dans 1s
+  erreur (DeadlineExceeded), nouvel essai dans 1s

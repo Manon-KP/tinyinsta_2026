@@ -1,0 +1,834 @@
+nohup: ignoring input
+Assuming unrestricted shared filesystem usage.
+
+SNAKEMAKE
+=========
+  Date: 2026-11-24 15:34:59
+  Workflow ID: 3c6d470a-96b1-4479-88b0-4c7925747083
+  Platform: Linux-6.18.55+-x86_64-with-glibc2.39
+  Host: cs-603614117143-default
+  User: manon_kleinpol12
+  Snakemake version: 9.27.2
+  Python version: 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
+  Command: /home/manon_kleinpol12/.local/bin/snakemake -s workflow/part3.smk --cores 1 --forceall stop_p3 --config confirm_measure=1
+  Snakefile: /home/manon_kleinpol12/tinyinsta-2026/workflow/part3.smk
+  Base directory: /home/manon_kleinpol12/tinyinsta-2026/workflow
+  Run directory: /home/manon_kleinpol12/tinyinsta-2026
+  Working directory: /home/manon_kleinpol12/tinyinsta-2026
+  Config file(s): []
+  Config MD5: df33c9dd562d280e856f4b80e38655c3
+
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job              count
+-------------  -------
+make_variant         1
+check_variant        1
+deploy_p3            1
+warmup_p3            1
+run_p3              20
+stop_opt1            1
+stop_p3              1
+total               26
+
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:34:59 2026]
+localrule make_variant:
+    input: main.py
+    output: variants/paquets30/main.py
+    jobid: 24
+    reason: Forced execution
+    resources: tmpdir=/tmp
+[Tue Nov 24 15:34:59 2026]
+Finished jobid: 24 (Rule: make_variant)
+1 of 26 steps (4%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:34:59 2026]
+localrule check_variant:
+    input: main.py, variants/paquets30/main.py, scripts/check_variant.py
+    output: raw/check_variant.txt
+    jobid: 25
+    reason: Forced execution
+    resources: tmpdir=/tmp
+f20_u00001 20 20 IDENTIQUE
+f20_u00002 20 20 IDENTIQUE
+f20_u00003 20 20 IDENTIQUE
+f30_u00001 20 20 IDENTIQUE
+f30_u00002 20 20 IDENTIQUE
+f30_u00003 20 20 IDENTIQUE
+f60_u00001 20 20 IDENTIQUE
+f60_u00002 20 20 IDENTIQUE
+f60_u00003 20 20 IDENTIQUE
+f100_u00001 20 20 IDENTIQUE
+f100_u00002 20 20 IDENTIQUE
+f100_u00003 20 20 IDENTIQUE
+tout identique
+[Tue Nov 24 15:35:10 2026]
+Finished jobid: 25 (Rule: check_variant)
+2 of 26 steps (8%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:35:10 2026]
+localrule deploy_p3:
+    input: variants/paquets30/main.py, raw/check_variant.txt, requirements.txt, deploy_fixed.sh
+    output: state/opt1.url
+    jobid: 23
+    reason: Forced execution
+    resources: tmpdir=/tmp
+[Tue Nov 24 15:36:01 2026]
+Finished jobid: 23 (Rule: deploy_p3)
+3 of 26 steps (12%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:36:01 2026]
+localrule warmup_p3:
+    input: state/opt1.url
+    output: state/p3_warm.flag
+    jobid: 22
+    reason: Forced execution
+    resources: tmpdir=/tmp
+[2026-11-24 15:36:02,350] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:36:02,351] cs-603614117143-default/INFO/locust.main: Run time limit set to 15 seconds
+[2026-11-24 15:36:02,351] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:36:02,352] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:36:17,132] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:36:17,156] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    312     0(0.00%) |     47      34     158     42 |   21.08        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       312     0(0.00%) |     47      34     158     42 |   21.08        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          42     44     47     48     54     81    130    140    160    160    160    312
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             42     44     47     48     54     81    130    140    160    160    160    312
+
+[tinyinsta] 312 requêtes écrites dans /tmp/warmup3.csv
+[Tue Nov 24 15:36:17 2026]
+Finished jobid: 22 (Rule: warmup_p3)
+4 of 26 steps (15%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:36:17 2026]
+localrule run_p3:
+    input: state/p3_warm.flag
+    output: raw/p3_f05_r1.csv
+    jobid: 21
+    reason: Forced execution
+    wildcards: d=f05
+    resources: tmpdir=/tmp
+[2026-11-24 15:36:18,030] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:36:18,030] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:36:18,031] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:36:18,032] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:37:02,816] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:37:02,844] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                   1093     0(0.00%) |     40      31     170     38 |   24.39        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      1093     0(0.00%) |     40      31     170     38 |   24.39        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          38     40     42     43     47     53     70    110    140    170    170   1093
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             38     40     42     43     47     53     70    110    140    170    170   1093
+
+[tinyinsta] 1093 requêtes écrites dans raw/p3_f05_r1.csv
+[Tue Nov 24 15:37:02 2026]
+Finished jobid: 21 (Rule: run_p3)
+5 of 26 steps (19%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:37:02 2026]
+localrule run_p3:
+    input: raw/p3_f05_r1.csv
+    output: raw/p3_f10_r1.csv
+    jobid: 20
+    reason: Forced execution
+    wildcards: d=f10
+    resources: tmpdir=/tmp
+[2026-11-24 15:37:03,724] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:37:03,725] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:37:03,726] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:37:03,726] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:37:48,498] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:37:48,525] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    969     0(0.00%) |     46      33     171     41 |   21.63        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       969     0(0.00%) |     46      33     171     41 |   21.63        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          41     45     50     53     61     68     80    120    170    170    170    969
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             41     45     50     53     61     68     80    120    170    170    170    969
+
+[tinyinsta] 969 requêtes écrites dans raw/p3_f10_r1.csv
+[Tue Nov 24 15:37:48 2026]
+Finished jobid: 20 (Rule: run_p3)
+6 of 26 steps (23%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:37:48 2026]
+localrule run_p3:
+    input: raw/p3_f10_r1.csv
+    output: raw/p3_f15_r1.csv
+    jobid: 19
+    reason: Forced execution
+    wildcards: d=f15
+    resources: tmpdir=/tmp
+[2026-11-24 15:37:49,394] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:37:49,394] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:37:49,395] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:37:49,395] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:38:34,178] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:38:34,205] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    987     0(0.00%) |     45      33     284     42 |   22.04        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       987     0(0.00%) |     45      33     284     42 |   22.04        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          42     45     48     50     56     61     72    100    280    280    280    987
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             42     45     48     50     56     61     72    100    280    280    280    987
+
+[tinyinsta] 987 requêtes écrites dans raw/p3_f15_r1.csv
+[Tue Nov 24 15:38:34 2026]
+Finished jobid: 19 (Rule: run_p3)
+7 of 26 steps (27%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:38:34 2026]
+localrule run_p3:
+    input: raw/p3_f15_r1.csv
+    output: raw/p3_f20_r1.csv
+    jobid: 18
+    reason: Forced execution
+    wildcards: d=f20
+    resources: tmpdir=/tmp
+[2026-11-24 15:38:35,066] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:38:35,066] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:38:35,067] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:38:35,067] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:39:19,856] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:39:19,885] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    939     0(0.00%) |     47      33     166     43 |   20.97        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       939     0(0.00%) |     47      33     166     43 |   20.97        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          43     47     51     54     60     68     86    120    170    170    170    939
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             43     47     51     54     60     68     86    120    170    170    170    939
+
+[tinyinsta] 939 requêtes écrites dans raw/p3_f20_r1.csv
+[Tue Nov 24 15:39:19 2026]
+Finished jobid: 18 (Rule: run_p3)
+8 of 26 steps (31%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:39:19 2026]
+localrule run_p3:
+    input: raw/p3_f20_r1.csv
+    output: raw/p3_f25_r1.csv
+    jobid: 17
+    reason: Forced execution
+    wildcards: d=f25
+    resources: tmpdir=/tmp
+[2026-11-24 15:39:20,764] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:39:20,765] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:39:20,765] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:39:20,766] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:40:05,543] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:40:05,571] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    974     0(0.00%) |     45      33     261     43 |   21.76        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       974     0(0.00%) |     45      33     261     43 |   21.76        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          43     45     47     48     55     62     75    120    260    260    260    974
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             43     45     47     48     55     62     75    120    260    260    260    974
+
+[tinyinsta] 974 requêtes écrites dans raw/p3_f25_r1.csv
+[Tue Nov 24 15:40:05 2026]
+Finished jobid: 17 (Rule: run_p3)
+9 of 26 steps (35%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:40:05 2026]
+localrule run_p3:
+    input: raw/p3_f25_r1.csv
+    output: raw/p3_f30_r1.csv
+    jobid: 16
+    reason: Forced execution
+    wildcards: d=f30
+    resources: tmpdir=/tmp
+[2026-11-24 15:40:06,413] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:40:06,413] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:40:06,414] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:40:06,415] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:40:51,205] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:40:51,231] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    680     0(0.00%) |     65      48     186     61 |   15.19        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       680     0(0.00%) |     65      48     186     61 |   15.19        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          61     65     68     70     77     89    140    160    190    190    190    680
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             61     65     68     70     77     89    140    160    190    190    190    680
+
+[tinyinsta] 680 requêtes écrites dans raw/p3_f30_r1.csv
+[Tue Nov 24 15:40:51 2026]
+Finished jobid: 16 (Rule: run_p3)
+10 of 26 steps (38%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:40:51 2026]
+localrule run_p3:
+    input: raw/p3_f30_r1.csv
+    output: raw/p3_f35_r1.csv
+    jobid: 15
+    reason: Forced execution
+    wildcards: d=f35
+    resources: tmpdir=/tmp
+[2026-11-24 15:40:52,068] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:40:52,069] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:40:52,069] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:40:52,069] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:41:36,860] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:41:36,885] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    657     0(0.00%) |     68      51     233     64 |   14.67        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       657     0(0.00%) |     68      51     233     64 |   14.67        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          64     68     71     73     82     88    120    150    230    230    230    657
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             64     68     71     73     82     88    120    150    230    230    230    657
+
+[tinyinsta] 657 requêtes écrites dans raw/p3_f35_r1.csv
+[Tue Nov 24 15:41:36 2026]
+Finished jobid: 15 (Rule: run_p3)
+11 of 26 steps (42%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:41:36 2026]
+localrule run_p3:
+    input: raw/p3_f35_r1.csv
+    output: raw/p3_f40_r1.csv
+    jobid: 14
+    reason: Forced execution
+    wildcards: d=f40
+    resources: tmpdir=/tmp
+[2026-11-24 15:41:37,713] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:41:37,714] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:41:37,714] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:41:37,715] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:42:22,503] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:42:22,529] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    669     0(0.00%) |     66      50     314     62 |   14.94        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       669     0(0.00%) |     66      50     314     62 |   14.94        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          62     65     67     70     75     84    150    160    310    310    310    669
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             62     65     67     70     75     84    150    160    310    310    310    669
+
+[tinyinsta] 669 requêtes écrites dans raw/p3_f40_r1.csv
+[Tue Nov 24 15:42:22 2026]
+Finished jobid: 14 (Rule: run_p3)
+12 of 26 steps (46%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:42:22 2026]
+localrule run_p3:
+    input: raw/p3_f40_r1.csv
+    output: raw/p3_f45_r1.csv
+    jobid: 13
+    reason: Forced execution
+    wildcards: d=f45
+    resources: tmpdir=/tmp
+[2026-11-24 15:42:23,365] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:42:23,366] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:42:23,366] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:42:23,367] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:43:08,160] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:43:08,185] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    660     0(0.00%) |     67      53     167     65 |   14.74        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       660     0(0.00%) |     67      53     167     65 |   14.74        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          65     68     70     71     77     85    120    150    170    170    170    660
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             65     68     70     71     77     85    120    150    170    170    170    660
+
+[tinyinsta] 660 requêtes écrites dans raw/p3_f45_r1.csv
+[Tue Nov 24 15:43:08 2026]
+Finished jobid: 13 (Rule: run_p3)
+13 of 26 steps (50%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:43:08 2026]
+localrule run_p3:
+    input: raw/p3_f45_r1.csv
+    output: raw/p3_f50_r1.csv
+    jobid: 12
+    reason: Forced execution
+    wildcards: d=f50
+    resources: tmpdir=/tmp
+[2026-11-24 15:43:09,046] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:43:09,046] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:43:09,047] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:43:09,047] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:43:53,821] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:43:53,848] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    657     0(0.00%) |     68      52     190     65 |   14.67        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       657     0(0.00%) |     68      52     190     65 |   14.67        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          65     68     70     72     77     85    120    160    190    190    190    657
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             65     68     70     72     77     85    120    160    190    190    190    657
+
+[tinyinsta] 657 requêtes écrites dans raw/p3_f50_r1.csv
+[Tue Nov 24 15:43:53 2026]
+Finished jobid: 12 (Rule: run_p3)
+14 of 26 steps (54%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:43:53 2026]
+localrule run_p3:
+    input: raw/p3_f50_r1.csv
+    output: raw/p3_f55_r1.csv
+    jobid: 11
+    reason: Forced execution
+    wildcards: d=f55
+    resources: tmpdir=/tmp
+[2026-11-24 15:43:54,701] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:43:54,701] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:43:54,702] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:43:54,703] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:44:39,478] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:44:39,503] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    645     0(0.00%) |     69      54     166     66 |   14.41        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       645     0(0.00%) |     69      54     166     66 |   14.41        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          66     68     70     72     78     88    150    160    170    170    170    645
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             66     68     70     72     78     88    150    160    170    170    170    645
+
+[tinyinsta] 645 requêtes écrites dans raw/p3_f55_r1.csv
+[Tue Nov 24 15:44:39 2026]
+Finished jobid: 11 (Rule: run_p3)
+15 of 26 steps (58%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:44:39 2026]
+localrule run_p3:
+    input: raw/p3_f55_r1.csv
+    output: raw/p3_f60_r1.csv
+    jobid: 10
+    reason: Forced execution
+    wildcards: d=f60
+    resources: tmpdir=/tmp
+[2026-11-24 15:44:40,432] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:44:40,433] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:44:40,434] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:44:40,434] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:45:25,211] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:45:25,238] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    506     0(0.00%) |     88      65     228     85 |   11.30        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       506     0(0.00%) |     88      65     228     85 |   11.30        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          85     88     91     94    100    110    150    180    230    230    230    506
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             85     88     91     94    100    110    150    180    230    230    230    506
+
+[tinyinsta] 506 requêtes écrites dans raw/p3_f60_r1.csv
+[Tue Nov 24 15:45:25 2026]
+Finished jobid: 10 (Rule: run_p3)
+16 of 26 steps (62%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:45:25 2026]
+localrule run_p3:
+    input: raw/p3_f60_r1.csv
+    output: raw/p3_f65_r1.csv
+    jobid: 9
+    reason: Forced execution
+    wildcards: d=f65
+    resources: tmpdir=/tmp
+[2026-11-24 15:45:26,215] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:45:26,215] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:45:26,216] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:45:26,217] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:46:10,959] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:46:10,984] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    502     0(0.00%) |     88      70     226     84 |   11.23        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       502     0(0.00%) |     88      70     226     84 |   11.23        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          84     87     91     93    100    120    160    180    230    230    230    502
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             84     87     91     93    100    120    160    180    230    230    230    502
+
+[tinyinsta] 502 requêtes écrites dans raw/p3_f65_r1.csv
+[Tue Nov 24 15:46:11 2026]
+Finished jobid: 9 (Rule: run_p3)
+17 of 26 steps (65%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:46:11 2026]
+localrule run_p3:
+    input: raw/p3_f65_r1.csv
+    output: raw/p3_f70_r1.csv
+    jobid: 8
+    reason: Forced execution
+    wildcards: d=f70
+    resources: tmpdir=/tmp
+[2026-11-24 15:46:11,895] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:46:11,895] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:46:11,896] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:46:11,897] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:46:56,660] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:46:56,686] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    514     0(0.00%) |     86      71     192     84 |   11.49        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       514     0(0.00%) |     86      71     192     84 |   11.49        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          84     86     88     90     95    110    150    170    190    190    190    514
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             84     86     88     90     95    110    150    170    190    190    190    514
+
+[tinyinsta] 514 requêtes écrites dans raw/p3_f70_r1.csv
+[Tue Nov 24 15:46:56 2026]
+Finished jobid: 8 (Rule: run_p3)
+18 of 26 steps (69%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:46:56 2026]
+localrule run_p3:
+    input: raw/p3_f70_r1.csv
+    output: raw/p3_f75_r1.csv
+    jobid: 7
+    reason: Forced execution
+    wildcards: d=f75
+    resources: tmpdir=/tmp
+[2026-11-24 15:46:57,561] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:46:57,561] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:46:57,562] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:46:57,563] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:47:42,341] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:47:42,368] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    517     0(0.00%) |     86      66     190     83 |   11.54        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       517     0(0.00%) |     86      66     190     83 |   11.54        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          83     85     87     89     94    110    150    180    190    190    190    517
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             83     85     87     89     94    110    150    180    190    190    190    517
+
+[tinyinsta] 517 requêtes écrites dans raw/p3_f75_r1.csv
+[Tue Nov 24 15:47:42 2026]
+Finished jobid: 7 (Rule: run_p3)
+19 of 26 steps (73%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:47:42 2026]
+localrule run_p3:
+    input: raw/p3_f75_r1.csv
+    output: raw/p3_f80_r1.csv
+    jobid: 6
+    reason: Forced execution
+    wildcards: d=f80
+    resources: tmpdir=/tmp
+[2026-11-24 15:47:43,239] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:47:43,240] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:47:43,240] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:47:43,241] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:48:28,026] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:48:28,051] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    504     0(0.00%) |     88      70     183     84 |   11.26        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       504     0(0.00%) |     88      70     183     84 |   11.26        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          84     88     91     92    100    120    150    160    180    180    180    504
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             84     88     91     92    100    120    150    160    180    180    180    504
+
+[tinyinsta] 504 requêtes écrites dans raw/p3_f80_r1.csv
+[Tue Nov 24 15:48:28 2026]
+Finished jobid: 6 (Rule: run_p3)
+20 of 26 steps (77%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:48:28 2026]
+localrule run_p3:
+    input: raw/p3_f80_r1.csv
+    output: raw/p3_f85_r1.csv
+    jobid: 5
+    reason: Forced execution
+    wildcards: d=f85
+    resources: tmpdir=/tmp
+[2026-11-24 15:48:28,925] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:48:28,925] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:48:28,926] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:48:28,926] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:49:13,701] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:49:13,726] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    492     0(0.00%) |     90      71     197     88 |   11.00        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       492     0(0.00%) |     90      71     197     88 |   11.00        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                          88     91     94     95    100    110    160    170    200    200    200    492
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             88     91     94     95    100    110    160    170    200    200    200    492
+
+[tinyinsta] 492 requêtes écrites dans raw/p3_f85_r1.csv
+[Tue Nov 24 15:49:13 2026]
+Finished jobid: 5 (Rule: run_p3)
+21 of 26 steps (81%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:49:13 2026]
+localrule run_p3:
+    input: raw/p3_f85_r1.csv
+    output: raw/p3_f90_r1.csv
+    jobid: 4
+    reason: Forced execution
+    wildcards: d=f90
+    resources: tmpdir=/tmp
+[2026-11-24 15:49:14,578] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:49:14,579] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:49:14,579] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:49:14,580] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:49:59,350] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:49:59,376] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    394     0(0.00%) |    113      89     242    110 |    8.81        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       394     0(0.00%) |    113      89     242    110 |    8.81        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                         110    110    110    120    130    180    200    220    240    240    240    394
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            110    110    110    120    130    180    200    220    240    240    240    394
+
+[tinyinsta] 394 requêtes écrites dans raw/p3_f90_r1.csv
+[Tue Nov 24 15:49:59 2026]
+Finished jobid: 4 (Rule: run_p3)
+22 of 26 steps (85%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:49:59 2026]
+localrule run_p3:
+    input: raw/p3_f90_r1.csv
+    output: raw/p3_f95_r1.csv
+    jobid: 3
+    reason: Forced execution
+    wildcards: d=f95
+    resources: tmpdir=/tmp
+[2026-11-24 15:50:00,307] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:50:00,308] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:50:00,308] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:50:00,309] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:50:45,087] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:50:45,113] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    388     0(0.00%) |    115      91     257    110 |    8.66        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       388     0(0.00%) |    115      91     257    110 |    8.66        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                         110    110    120    120    140    160    200    220    260    260    260    388
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            110    110    120    120    140    160    200    220    260    260    260    388
+
+[tinyinsta] 388 requêtes écrites dans raw/p3_f95_r1.csv
+[Tue Nov 24 15:50:45 2026]
+Finished jobid: 3 (Rule: run_p3)
+23 of 26 steps (88%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:50:45 2026]
+localrule run_p3:
+    input: raw/p3_f95_r1.csv
+    output: raw/p3_f100_r1.csv
+    jobid: 2
+    reason: Forced execution
+    wildcards: d=f100
+    resources: tmpdir=/tmp
+[2026-11-24 15:50:45,995] cs-603614117143-default/INFO/locust.main: Starting Locust 2.46.7
+[2026-11-24 15:50:45,995] cs-603614117143-default/INFO/locust.main: Run time limit set to 45 seconds
+[2026-11-24 15:50:45,996] cs-603614117143-default/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 15:50:45,996] cs-603614117143-default/INFO/locust.runners: All users spawned: {"TimelineUser": 1} (1 total users)
+[2026-11-24 15:51:30,771] cs-603614117143-default/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-24 15:51:30,797] cs-603614117143-default/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/timeline                                                                    403     0(0.00%) |    110      86     230    110 |    9.01        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       403     0(0.00%) |    110      86     230    110 |    9.01        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/timeline                                                                         110    110    110    120    130    160    180    200    230    230    230    403
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            110    110    110    120    130    160    180    200    230    230    230    403
+
+[tinyinsta] 403 requêtes écrites dans raw/p3_f100_r1.csv
+[Tue Nov 24 15:51:30 2026]
+Finished jobid: 2 (Rule: run_p3)
+24 of 26 steps (92%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:51:30 2026]
+localrule stop_opt1:
+    input: raw/p3_f100_r1.csv
+    output: state/opt1_stopped.flag
+    jobid: 1
+    reason: Forced execution
+    resources: tmpdir=/tmp
+Stopping the following versions:
+ - tinyinsta-2026/default/opt1
+Stopping [tinyinsta-2026/default/opt1]...
+Waiting for operation [apps/tinyinsta-2026/operations/operation-1795794691727-6614408b0a01f-9b8334be-65d564e8] to complete...
+..done.
+.done.
+[Tue Nov 24 15:51:34 2026]
+Finished jobid: 1 (Rule: stop_opt1)
+25 of 26 steps (96%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Nov 24 15:51:34 2026]
+localrule stop_p3:
+    input: state/opt1_stopped.flag
+    jobid: 0
+    reason: Forced execution
+    resources: tmpdir=/tmp
+[Tue Nov 24 15:51:34 2026]
+Finished jobid: 0 (Rule: stop_p3)
+26 of 26 steps (100%) done
+Complete log(s): /home/manon_kleinpol12/tinyinsta-2026/.snakemake/log/2026-11-24T153459.148639.snakemake.log
+Elapsed time: 0:16:35.660180

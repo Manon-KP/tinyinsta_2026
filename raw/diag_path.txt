@@ -1,0 +1,17 @@
+client.gql présent : False
+  5 auteurs  gql   ERREUR AttributeError: 'Client' object has no attribute 'gql'
+  5 auteurs  query OK     20 résultats  57 ms
+ 10 auteurs  gql   ERREUR AttributeError: 'Client' object has no attribute 'gql'
+ 10 auteurs  query OK     20 résultats  31 ms
+ 11 auteurs  gql   ERREUR AttributeError: 'Client' object has no attribute 'gql'
+ 11 auteurs  query OK     20 résultats  16 ms
+ 21 auteurs  gql   ERREUR AttributeError: 'Client' object has no attribute 'gql'
+ 21 auteurs  query OK     20 résultats  44 ms
+ 30 auteurs  gql   ERREUR AttributeError: 'Client' object has no attribute 'gql'
+ 30 auteurs  query OK     20 résultats  24 ms
+ 31 auteurs  gql   ERREUR AttributeError: 'Client' object has no attribute 'gql'
+ 31 auteurs  query ERREUR InvalidArgument: 400 IN supports up to 30 values. There are 31 values in the IN filter in your query.
+ 50 auteurs  gql   ERREUR AttributeError: 'Client' object has no attribute 'gql'
+ 50 auteurs  query ERREUR InvalidArgument: 400 IN supports up to 30 values. There are 50 values in the IN filter in your query.
+101 auteurs  gql   ERREUR AttributeError: 'Client' object has no attribute 'gql'
+101 auteurs  query ERREUR InvalidArgument: 400 IN supports up to 30 values. There are 101 values in the IN filter in your query.

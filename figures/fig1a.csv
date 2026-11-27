@@ -1,0 +1,8 @@
+factor,factor_value,dataset,U_users,P_posts_per_user,F_followees,server_time_median_ms,server_time_run_min_ms,server_time_run_max_ms,n_runs,n_requests,n_failures,n_instances
+U,100,u100,100,20,20,25.6,25.6,25.6,1,886,0,1
+U,1000,base,1000,20,20,30.4,30.4,30.4,1,743,0,1
+U,10000,u10k,10000,20,20,28.0,28.0,28.0,1,721,0,1
+P,10,p10,100,10,20,28.4,28.4,28.4,1,719,0,1
+P,20,u100,100,20,20,25.6,25.6,25.6,1,886,0,1
+P,100,p100,100,100,20,29.5,29.5,29.5,1,734,0,1
+P,1000,p1000,100,1000,20,28.6,28.6,28.6,1,765,0,1

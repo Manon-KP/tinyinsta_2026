@@ -1,0 +1,160 @@
+Assuming unrestricted shared filesystem usage.
+
+SNAKEMAKE
+=========
+  Date: 2026-11-26 19:59:03
+  Workflow ID: a43bae59-4eb9-4d52-a732-892d6168ff2d
+  Platform: Linux-6.18.55+-x86_64-with-glibc2.39
+  Host: cs-603614117143-default
+  User: manon_kleinpol12
+  Snakemake version: 9.27.2
+  Python version: 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
+  Command: /home/manon_kleinpol12/.local/bin/snakemake --cores 1 --forceall
+  Snakefile: /home/manon_kleinpol12/tinyinsta-2026/Snakefile
+  Base directory: /home/manon_kleinpol12/tinyinsta-2026
+  Run directory: /home/manon_kleinpol12/tinyinsta-2026
+  Working directory: /home/manon_kleinpol12/tinyinsta-2026
+  Config file(s): []
+  Config MD5: 99914b932bd37a50b983c5e7c90ae93b
+
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job              count
+-------------  -------
+part1_figures        1
+part2_figures        1
+part3_figures        1
+all                  1
+total                4
+
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu Nov 26 19:59:04 2026]
+localrule part3_figures:
+    input: raw/p1_f05_r1.csv, raw/p1_f10_r1.csv, raw/p1_f15_r1.csv, raw/p1_f20_r1.csv, raw/p1_f25_r1.csv, raw/p1_f30_r1.csv, raw/p1_f35_r1.csv, raw/p1_f40_r1.csv, raw/p1_f45_r1.csv, raw/p1_f50_r1.csv, raw/p1_f55_r1.csv, raw/p1_f60_r1.csv, raw/p1_f65_r1.csv, raw/p1_f70_r1.csv, raw/p1_f75_r1.csv, raw/p1_f80_r1.csv, raw/p1_f85_r1.csv, raw/p1_f90_r1.csv, raw/p1_f95_r1.csv, raw/p1_f100_r1.csv, raw/p3_f05_r1.csv, raw/p3_f10_r1.csv, raw/p3_f15_r1.csv, raw/p3_f20_r1.csv, raw/p3_f25_r1.csv, raw/p3_f30_r1.csv, raw/p3_f35_r1.csv, raw/p3_f40_r1.csv, raw/p3_f45_r1.csv, raw/p3_f50_r1.csv, raw/p3_f55_r1.csv, raw/p3_f60_r1.csv, raw/p3_f65_r1.csv, raw/p3_f70_r1.csv, raw/p3_f75_r1.csv, raw/p3_f80_r1.csv, raw/p3_f85_r1.csv, raw/p3_f90_r1.csv, raw/p3_f95_r1.csv, raw/p3_f100_r1.csv
+    output: figures/fig3.csv, figures/fig3.png
+    jobid: 3
+    reason: Forced execution
+    resources: tmpdir=/tmp
+Select jobs to execute...
+    F_followees  server_time_median_before_ms  server_time_median_after_ms  speedup_x  client_latency_median_before_ms  client_latency_median_after_ms  n_requests_before  n_requests_after  n_failures_before  n_failures_after  n_instances_before  n_instances_after  in_queries_after  entities_read_model_before  entities_read_model_after
+0             5                          24.8                         25.5        1.0                             46.9                            38.2                776               974                  0                 0                   1                  1                 1                          21                         21
+1            10                          24.9                         27.6        0.9                             47.0                            41.5                773               852                  0                 0                   1                  1                 1                          21                         21
+2            15                          25.5                         28.5        0.9                             48.1                            41.8                775               877                  0                 0                   1                  1                 1                          21                         21
+3            20                          27.0                         29.8        0.9                             47.3                            43.5                770               829                  0                 0                   1                  1                 1                          21                         21
+4            25                          28.5                         29.4        1.0                             49.0                            42.7                754               871                  0                 0                   1                  1                 1                          21                         21
+5            30                         641.7                         48.2       13.3                            659.9                            61.3                 57               600                  0                 0                   1                  1                 2                         621                         41
+6            35                         725.8                         51.1       14.2                            748.1                            64.4                 49               579                  0                 0                   1                  1                 2                         721                         41
+7            40                         812.7                         48.8       16.7                            829.1                            61.7                 44               592                  0                 0                   1                  1                 2                         821                         41
+8            45                         921.8                         51.9       17.8                            939.2                            64.5                 39               587                  0                 0                   1                  1                 2                         921                         41
+9            50                         983.2                         51.8       19.0                            999.8                            64.4                 36               588                  0                 0                   1                  1                 2                        1021                         41
+10           55                        1089.9                         52.8       20.6                           1105.2                            65.4                 34               574                  0                 0                   1                  1                 2                        1121                         41
+11           60                        1204.8                         71.9       16.8                           1217.8                            85.4                 30               446                  0                 0                   1                  1                 3                        1221                         61
+12           65                        1220.0                         70.7       17.3                           1236.4                            83.8                 29               448                  0                 0                   1                  1                 3                        1321                         61
+13           70                        1375.1                         69.9       19.7                           1386.8                            83.6                 26               457                  0                 0                   1                  1                 3                        1421                         61
+14           75                        1496.8                         69.6       21.5                           1509.4                            82.7                 24               459                  0                 0                   1                  1                 3                        1521                         61
+15           80                        1503.0                         72.2       20.8                           1516.4                            84.6                 24               444                  0                 0                   1                  1                 3                        1621                         61
+16           85                        1684.4                         74.4       22.6                           1696.2                            87.7                 22               438                  0                 0                   1                  1                 3                        1721                         61
+17           90                        1783.3                         92.8       19.2                           1797.7                           106.1                 21               350                  0                 0                   1                  1                 4                        1821                         81
+18           95                        1809.6                         96.6       18.7                           1825.3                           109.2                 19               344                  0                 0                   1                  1                 4                        1921                         81
+19          100                        2058.6                         93.6       22.0                           2079.4                           106.0                 18               356                  0                 0                   1                  1                 4                        2021                         81
+[Thu Nov 26 19:59:07 2026]
+Finished jobid: 3 (Rule: part3_figures)
+1 of 4 steps (25%) done
+Execute 1 jobs...
+
+[Thu Nov 26 19:59:07 2026]
+localrule part1_figures:
+    input: raw/p1_u100_r1.csv, raw/p1_base_r1.csv, raw/p1_u10k_r1.csv, raw/p1_p10_r1.csv, raw/p1_p100_r1.csv, raw/p1_p1000_r1.csv, raw/p1_f05_r1.csv, raw/p1_f10_r1.csv, raw/p1_f15_r1.csv, raw/p1_f20_r1.csv, raw/p1_f25_r1.csv, raw/p1_f30_r1.csv, raw/p1_f35_r1.csv, raw/p1_f40_r1.csv, raw/p1_f45_r1.csv, raw/p1_f50_r1.csv, raw/p1_f55_r1.csv, raw/p1_f60_r1.csv, raw/p1_f65_r1.csv, raw/p1_f70_r1.csv, raw/p1_f75_r1.csv, raw/p1_f80_r1.csv, raw/p1_f85_r1.csv, raw/p1_f90_r1.csv, raw/p1_f95_r1.csv, raw/p1_f100_r1.csv
+    output: figures/part1_runs.csv, figures/fig1a.csv, figures/fig1a.png, figures/fig1b.csv, figures/fig1b.png
+    jobid: 1
+    reason: Forced execution
+    resources: tmpdir=/tmp
+Select jobs to execute...
+   dataset  n_runs  n_requests  n_failures  n_instances  server_time_median_ms  server_time_run_min_ms  server_time_run_max_ms  client_latency_median_ms  network_time_median_ms  U_users  P_posts_per_user  F_followees
+0     base       1         743           0            1                   30.4                    30.4                    30.4                      51.7                    21.3     1000                20           20
+1      f05       1         776           0            1                   24.8                    24.8                    24.8                      46.9                    22.1      120                20            5
+2      f10       1         773           0            1                   24.9                    24.9                    24.9                      47.0                    22.1      120                20           10
+3     f100       1          18           0            1                 2058.6                  2058.6                  2058.6                    2079.4                    20.8      120                20          100
+4      f15       1         775           0            1                   25.5                    25.5                    25.5                      48.1                    22.6      120                20           15
+5      f20       1         770           0            1                   27.0                    27.0                    27.0                      47.3                    20.3      120                20           20
+6      f25       1         754           0            1                   28.5                    28.5                    28.5                      49.0                    20.5      120                20           25
+7      f30       1          57           0            1                  641.7                   641.7                   641.7                     659.9                    18.2      120                20           30
+8      f35       1          49           0            1                  725.8                   725.8                   725.8                     748.1                    22.3      120                20           35
+9      f40       1          44           0            1                  812.7                   812.7                   812.7                     829.1                    16.4      120                20           40
+10     f45       1          39           0            1                  921.8                   921.8                   921.8                     939.2                    17.4      120                20           45
+11     f50       1          36           0            1                  983.2                   983.2                   983.2                     999.8                    16.5      120                20           50
+12     f55       1          34           0            1                 1089.9                  1089.9                  1089.9                    1105.2                    15.2      120                20           55
+13     f60       1          30           0            1                 1204.8                  1204.8                  1204.8                    1217.8                    13.1      120                20           60
+14     f65       1          29           0            1                 1220.0                  1220.0                  1220.0                    1236.4                    16.4      120                20           65
+15     f70       1          26           0            1                 1375.1                  1375.1                  1375.1                    1386.8                    11.7      120                20           70
+16     f75       1          24           0            1                 1496.8                  1496.8                  1496.8                    1509.4                    12.7      120                20           75
+17     f80       1          24           0            1                 1503.0                  1503.0                  1503.0                    1516.4                    13.4      120                20           80
+18     f85       1          22           0            1                 1684.4                  1684.4                  1684.4                    1696.2                    11.8      120                20           85
+19     f90       1          21           0            1                 1783.3                  1783.3                  1783.3                    1797.7                    14.4      120                20           90
+20     f95       1          19           0            1                 1809.6                  1809.6                  1809.6                    1825.3                    15.7      120                20           95
+21     p10       1         719           0            1                   28.4                    28.4                    28.4                      50.1                    21.7      100                10           20
+22    p100       1         734           0            1                   29.5                    29.5                    29.5                      50.7                    21.2      100               100           20
+23   p1000       1         765           0            1                   28.6                    28.6                    28.6                      46.5                    17.9      100              1000           20
+24    u100       1         886           0            1                   25.6                    25.6                    25.6                      39.2                    13.6      100                20           20
+25    u10k       1         721           0            1                   28.0                    28.0                    28.0                      51.6                    23.6    10000                20           20
+[Thu Nov 26 19:59:09 2026]
+Finished jobid: 1 (Rule: part1_figures)
+2 of 4 steps (50%) done
+Execute 1 jobs...
+
+[Thu Nov 26 19:59:09 2026]
+localrule part2_figures:
+    input: raw/p2_n1_c1_r1.csv, raw/p2_n1_c2_r1.csv, raw/p2_n1_c4_r1.csv, raw/p2_n1_c8_r1.csv, raw/p2_n1_c16_r1.csv, raw/p2_n1_c32_r1.csv, raw/p2_n1_c64_r1.csv, raw/p2_n2_c1_r1.csv, raw/p2_n2_c2_r1.csv, raw/p2_n2_c4_r1.csv, raw/p2_n2_c8_r1.csv, raw/p2_n2_c16_r1.csv, raw/p2_n2_c32_r1.csv, raw/p2_n2_c64_r1.csv, raw/p2_n4_c1_r1.csv, raw/p2_n4_c2_r1.csv, raw/p2_n4_c4_r1.csv, raw/p2_n4_c8_r1.csv, raw/p2_n4_c16_r1.csv, raw/p2_n4_c32_r1.csv, raw/p2_n4_c64_r1.csv
+    output: figures/part2_runs.csv, figures/fig2a.csv, figures/fig2a.png, figures/fig2b.csv, figures/fig2b.png
+    jobid: 2
+    reason: Forced execution
+    resources: tmpdir=/tmp
+    N_instances_deployed  C_concurrent_users  run  duration_s  n_requests_after_warmup  n_failures_after_warmup  n_failures_full_run  throughput_req_per_s  latency_median_ms  latency_mean_ms  latency_little_prediction_ms  server_time_median_ms  n_instances_observed  top_instance_share_pct  U_users  P_posts_per_user  F_followees
+0                      1                   1    1        59.7                     1144                        0                    0                  19.2               47.0             52.0                          52.2                   26.3                     1                   100.0     1000                20           20
+1                      1                   2    1        59.5                     1209                        0                    0                  20.3               98.7             98.4                          98.5                   27.1                     1                   100.0     1000                20           20
+2                      1                   4    1        59.4                     1184                        0                    0                  19.9              199.2            200.9                         200.8                   27.8                     1                   100.0     1000                20           20
+3                      1                   8    1        59.3                     1263                        0                    1                  21.3              377.1            375.7                         375.7                   26.4                     1                   100.0     1000                20           20
+4                      1                  16    1        58.9                     1234                        0                    8                  20.9              762.0            762.6                         763.9                   26.5                     1                   100.0     1000                20           20
+5                      1                  32    1        58.1                     1173                        0                   10                  20.2             1592.3           1581.8                        1586.3                   25.5                     1                   100.0     1000                20           20
+6                      1                  64    1        56.4                     1158                        0                    9                  20.5             3101.3           3118.6                        3117.4                   25.9                     1                   100.0     1000                20           20
+7                      2                   1    1        59.6                     1249                        0                    0                  21.0               40.8             47.6                          47.7                   25.8                     2                    51.1     1000                20           20
+8                      2                   2    1        59.6                     1604                        0                    0                  26.9               66.2             74.2                          74.3                   28.8                     2                    51.2     1000                20           20
+9                      2                   4    1        59.6                     2132                        0                    0                  35.7               92.4            111.7                         111.9                   27.6                     2                    50.3     1000                20           20
+10                     2                   8    1        59.2                     1813                        0                    1                  30.6              245.7            261.3                         261.2                   29.6                     2                    51.9     1000                20           20
+11                     2                  16    1        59.2                     2048                        0                    7                  34.6              442.0            460.4                         462.4                   32.4                     2                    53.3     1000                20           20
+12                     2                  32    1        59.2                     2133                        0                    8                  36.0              809.9            882.5                         888.3                   29.1                     2                    54.5     1000                20           20
+13                     2                  64    1        59.0                     2022                        0                    6                  34.3             1211.8           1813.2                        1868.3                   30.6                     2                    54.4     1000                20           20
+14                     4                   1    1        59.6                     1255                        0                    0                  21.1               41.3             47.4                          47.5                   27.4                     4                    25.7     1000                20           20
+15                     4                   2    1        59.7                     2311                        0                    0                  38.7               43.2             51.5                          51.6                   27.8                     4                    27.1     1000                20           20
+16                     4                   4    1        59.6                     3080                        0                    0                  51.7               53.8             77.2                          77.4                   28.4                     4                    27.0     1000                20           20
+17                     4                   8    1        59.7                     3262                        0                    1                  54.7               65.4            145.8                         146.4                   28.1                     4                    26.1     1000                20           20
+18                     4                  16    1        59.7                     4071                        0                   14                  68.2              133.9            225.9                         234.5                   29.0                     4                    26.5     1000                20           20
+19                     4                  32    1        59.4                     4764                        0                    9                  80.2              387.0            389.5                         399.2                   29.7                     4                    31.1     1000                20           20
+20                     4                  64    1        59.2                     4740                        0                    8                  80.1              503.2            786.2                         799.5                   29.6                     4                    31.7     1000                20           20
+débit max (req/s) : {1: 21.3, 2: 36.0, 4: 80.2}
+C de saturation (premier C à 90 % du max) : {1: 1, 2: 4, 4: 32}
+rapport au débit max de N=1 : {1: 1.0, 2: 1.69, 4: 3.76}
+efficacité (rapport / N)     : {1: 1.0, 2: 0.85, 4: 0.94}
+runs où n_instances_observed != N : []
+[Thu Nov 26 19:59:11 2026]
+Finished jobid: 2 (Rule: part2_figures)
+3 of 4 steps (75%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu Nov 26 19:59:11 2026]
+localrule all:
+    input: figures/fig1a.png, figures/fig1b.png, figures/fig2a.png, figures/fig2b.png, figures/fig3.png
+    jobid: 0
+    reason: Forced execution
+    resources: tmpdir=/tmp
+[Thu Nov 26 19:59:11 2026]
+Finished jobid: 0 (Rule: all)
+4 of 4 steps (100%) done
+Complete log(s): /home/manon_kleinpol12/tinyinsta-2026/.snakemake/log/2026-11-26T195903.626806.snakemake.log
+Elapsed time: 0:00:08.071451
